@@ -12,8 +12,17 @@ const SETS={
  kamar(s){box(s,14,.2,10,'#8a6a4a',0,-.1,0);box(s,14,9,.2,'#c9a878',0,4.5,-3);box(s,14,2.6,.05,'#6f8a6a',0,1.3,-2.87);
   box(s,3.4,.14,.5,'#5a3520',0,5,-2.65);['#b33','#27a','#384','#c90','#639'].forEach((c,i)=>box(s,.24,.9-i%2*.12,.36,c,-1.1+i*.3,5.5-i%2*.06,-2.65));
   box(s,1.1,1.4,.06,'#f4efe2',-2,4.3,-2.85);box(s,1.1,.3,.07,'#c0392b',-2,4.9,-2.84);
+  [-5,5].forEach(x=>box(s,.2,9,8,'#b8956a',x,4.5,1));
+  box(s,2,2,.1,'#5a3520',2.6,4.2,-2.85);box(s,1.7,1.7,.12,'#8fc3e8',2.6,4.2,-2.84);box(s,.08,1.7,.14,'#5a3520',2.6,4.2,-2.83);
+  box(s,1.3,3.6,1,'#6b3f22',-4,1.8,-2.2);box(s,.06,3.3,.06,'#3b2212',-4,1.8,-1.68);box(s,1.4,2,1,'#7d4a28',4,1,-2.1);
+  const lampu=new T.PointLight('#ffc978',12,9);lampu.position.set(4,3,-1.6);s.add(lampu);box(s,.6,.5,.6,'#f2d49a',4,2.6,-2.1);
+  box(s,5,.04,3,'#8e3b32',0,.02,.3);
   box(s,6,.16,1.2,'#b5561f',0,.95,1.2);[-2.8,2.8].forEach(x=>box(s,.2,.95,.2,'#6b3415',x,.47,1.2))},
- teras(s){box(s,30,.2,30,'#9b9a94',0,-.15,0);for(let i=-5;i<5;i++)for(let j=0;j<4;j++)box(s,.96,.06,.96,(i+j)%2?'#d9d2c2':'#cfc7b4',i+.5,0,-2.5+j);
+ teras(s){box(s,40,.2,40,'#9b9a94',0,-.15,0);
+  for(const [x,c] of [[-9,'#c97b5a'],[9,'#7fa3b8']]){box(s,4,4,3,c,x,2,-6);const a=new T.Mesh(new T.ConeGeometry(3.4,1.8,4),mat('#8a3b22'));a.position.set(x,4.9,-6);a.rotation.y=Math.PI/4;a.castShadow=true;s.add(a);box(s,.8,1.8,.1,'#4a2a18',x,.9,-4.45)}
+  for(const x of[-4.2,4.2])for(let i=0;i<6;i++)box(s,.12,1,.12,'#e9e2d0',x,.5,-1+i*.8);
+  for(const x of[-3.3,3.3]){const b=new T.Mesh(new T.IcosahedronGeometry(.6,0),mat('#3f8a3c'));b.position.set(x,.4,2.6);b.castShadow=true;s.add(b)}
+  for(let i=-5;i<5;i++)for(let j=0;j<4;j++)box(s,.96,.06,.96,(i+j)%2?'#d9d2c2':'#cfc7b4',i+.5,0,-2.5+j);
   box(s,10,5,.3,'#d8cda8',0,2.5,-3);box(s,10,1.1,.05,'#6f8a6a',0,.55,-2.83);box(s,1.6,3.4,.15,'#7a3b1e',.4,1.7,-2.8);box(s,.12,.12,.1,'#e8b84a',.95,1.7,-2.68);
   box(s,1.9,1.5,.1,'#5a2e18',-2.3,2.5,-2.82);for(let i=0;i<7;i++)box(s,.07,1.4,.06,'#e8b96a',-3+i*.23,2.5,-2.74);
   for(let i=0;i<24;i++){const r=box(s,.45,.14,2.4,i%2?'#b4451f':'#c9532a',-5.3+i*.46,5.3,-2.2);r.rotation.x=.38}
@@ -46,6 +55,7 @@ function puppet(g,c,face,mouth,blink){const ink='#2b1d1a';g.clearRect(0,0,512,90
 
 let scene,chars,story,cur=-1;
 function build(sh){scene=new T.Scene();scene.background=new T.Color(sh.waktu=='malam'?'#2a3358':sh.waktu=='sore'?'#d99a6c':'#bfe0f0');
+ scene.fog=new T.Fog(scene.background,14,32);
  scene.add(new T.HemisphereLight('#fff4e0','#4a4038',sh.waktu=='malam'?1.4:2.2));
  const sun=new T.DirectionalLight(sh.waktu=='pagi'||!sh.waktu?'#fff2d8':'#ffb060',2);sun.position.set(4,9,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-8,right:8,top:9,bottom:-3});scene.add(sun);
  SETS[sh.set](scene);
@@ -60,7 +70,15 @@ window.frame=f=>{const sh=story.adegan[f.shot];if(f.shot!==cur){cur=f.shot;build
  for(const {k,m,tex,g,def} of chars){const talk=sh.bicara===k.nama;puppet(g,def,k.ekspresi||'netral',talk&&f.mouth>.12?Math.min(1,f.mouth):0,(f.t%3.1)<.12);tex.needsUpdate=true;
   const x=k.x||0,z=k.z||0,breathe=1+.008*Math.sin(f.t*3+x);m.scale.set(1,breathe,1);m.position.set(x,1.75*breathe,z)}
  const e=f.p*f.p*(3-2*f.p),A=sh.kamera.dari,B=sh.kamera.ke||A,L=(a,b)=>a.map((v,i)=>v+(b[i]-v)*e);
- cam.position.set(...L(A.pos,B.pos));cam.lookAt(...L(A.lihat,B.lihat));
+ const pos=new T.Vector3(...L(A.pos,B.pos)),at=new T.Vector3(...L(A.lihat,B.lihat));
+ // tanpa 'sudut' di JSON: bergiliran otomatis per adegan
+ const sudut=sh.sudut||['orbit','dekat','rendah','miring','atas'][f.shot%5];
+ if(sudut=='orbit')pos.sub(at).applyAxisAngle(new T.Vector3(0,1,0),(e-.5)*.55).add(at);
+ if(sudut=='rendah')pos.y=1.1;
+ if(sudut=='atas')pos.y+=2.6;
+ if(sudut=='dekat')pos.lerp(at,.1+.15*e);
+ cam.position.copy(pos);cam.lookAt(at);if(sudut=='miring')cam.rotateZ(.08);
+ for(const {m} of chars)m.rotation.y=Math.atan2(cam.position.x-m.position.x,cam.position.z-m.position.z);
  const fx=sh.efek||[];cam.fov=fx.includes('zoom')?45-10*Math.min(1,f.t/.15):45;cam.updateProjectionMatrix();
  if(fx.includes('guncang')&&f.t<.5){const d=(.5-f.t)*.35;cam.position.x+=Math.sin(f.t*90)*d;cam.position.y+=Math.cos(f.t*70)*d}
  R.render(scene,cam);out.drawImage(R.domElement,0,0);

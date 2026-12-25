@@ -2,10 +2,12 @@
 """story.json -> video 9:16. Default: Edge TTS male Indonesian storyteller."""
 import argparse, base64, json, math, pathlib, subprocess, tempfile, wave, sys
 import numpy as np
-FPS, SR, PAD = 30, 22050, 0.25
+FPS, SR, PAD = 30, 22050, 0.12
 HERE = pathlib.Path(__file__).parent
 SETS, PROPS, FACES = {"kamar", "teras"}, {"kardus", "papan", "ponsel"}, {"netral", "senang", "sedih", "marah", "kaget", "licik", "datar", "panik"}
 SFX, EFEK = {"boing", "dug", "ting", "wus"}, {"zoom", "guncang"}
+SUDUT = {"datar", "orbit", "rendah", "atas", "miring", "dekat"}
+HANGAT = "bass=g=4:f=180,treble=g=-2"
 
 def check(s):
     assert s["adegan"], "adegan kosong"
@@ -17,6 +19,7 @@ def check(s):
             assert k["nama"] in s["pemain"], f"adegan {i}: pemain '{k['nama']}' belum didefinisikan"
             assert k.get("ekspresi", "netral") in FACES, f"adegan {i}: ekspresi harus {FACES}"
         assert a.get("sfx") in SFX | {None}, f"adegan {i}: sfx harus {SFX}"
+        assert a.get("sudut", "datar") in SUDUT, f"adegan {i}: sudut harus {SUDUT}"
         assert set(a.get("efek", [])) <= EFEK, f"adegan {i}: efek harus {EFEK}"
         assert 0 <= a.get("jeda", 0) <= 3, f"adegan {i}: jeda 0-3 detik"
         assert 0.7 <= a.get("nada", 1) <= 1.4, f"adegan {i}: nada 0.7-1.4"
@@ -40,15 +43,21 @@ def chunks(text,n=3):
 
 def run(cmd): subprocess.run(cmd,check=True)
 
-def decode_audio(path):
-    p=subprocess.run(["ffmpeg","-v","error","-i",str(path),"-f","f32le","-ac","1","-ar",str(SR),"-"],check=True,stdout=subprocess.PIPE)
+def decode_audio(path,af="anull"):
+    p=subprocess.run(["ffmpeg","-v","error","-i",str(path),"-af",af,"-f","f32le","-ac","1","-ar",str(SR),"-"],check=True,stdout=subprocess.PIPE)
     x=np.frombuffer(p.stdout,dtype="<f4").copy()
     if not len(x): raise RuntimeError(f"Audio kosong: {path}")
     return np.clip(x,-1,1)
 
-def edge_tts_audio(text,output,voice,speed):
-    rate=max(-30,min(30,round((speed-1)*100)))
-    run([sys.executable,"-m","edge_tts","--voice",voice,f"--rate={rate:+d}%","--text",text,"--write-media",str(output)])
+# shortcut: nada dipetakan ke Hz dengan asumsi suara dasar ~120 Hz; sesuaikan bila ganti voice
+def edge_pitch(nada): return f"{round((nada-1)*120):+d}Hz"
+
+# Intonasi per adegan dari tanda baca akhir narasi: (tambahan rate %, tambahan pitch Hz)
+def intonasi(text): return {"!":(6,8),"?":(0,6),".":(0,0)}.get(text.rstrip()[-1:],(0,0))
+
+def edge_tts_audio(text,output,voice,speed,nada=1.0):
+    dr,dp=intonasi(text); rate=max(-30,min(40,round((speed-1)*100)+10+dr))
+    run([sys.executable,"-m","edge_tts","--voice",voice,f"--rate={rate:+d}%",f"--pitch={int(edge_pitch(nada)[:-2])+dp:+d}Hz","--text",text,"--write-media",str(output)])
 
 def sherpa_tts_audio(text,tts_dir,speed):
     import sherpa_onnx
@@ -71,6 +80,7 @@ def main():
     ap.add_argument("--musik"); ap.add_argument("--check",action="store_true")
     a=ap.parse_args(); story=json.loads(pathlib.Path(a.story).read_text(encoding="utf-8")); check(story)
     assert chunks("a b c d, e")==[["a","b","c"],["d,"],["e"]]
+    assert (edge_pitch(1),edge_pitch(0.85))==("+0Hz","-18Hz")
     if a.check: print("story OK:",len(story["adegan"]),"adegan"); return
     if not a.three: ap.error("--three wajib saat render, contoh: --three node_modules/three")
     if a.tts_engine=="sherpa" and not a.tts: ap.error("--tts wajib bila --tts-engine sherpa")
@@ -87,7 +97,7 @@ def main():
             if not af.exists(): raise FileNotFoundError(f"Audio adegan {idx} tidak ditemukan: {af}")
             x=decode_audio(af)
         elif a.tts_engine=="edge":
-            mp3=tmp/f"scene_{idx:03d}.mp3"; edge_tts_audio(sc["narasi"],mp3,sc.get("voice",a.voice),speed); x=decode_audio(mp3)
+            mp3=tmp/f"scene_{idx:03d}.mp3"; edge_tts_audio(sc["narasi"],mp3,sc.get("voice",a.voice),speed,float(sc.get("nada",1.0))); x=decode_audio(mp3,HANGAT)
         else:
             x=sherpa_tts_audio(sc["narasi"],tts_dir,speed)
             nada=float(sc.get("nada",1.0))
