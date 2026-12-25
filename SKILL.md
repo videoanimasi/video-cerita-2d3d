@@ -1,147 +1,138 @@
 ---
-name: video-cerita-2d3d
-description: Buat video cerita pendek vertikal bergaya boneka 2D di latar 3D, drama plot twist atau komedi, dengan narasi dan teks kata demi kata. Untuk Shorts, Reels, TikTok.
+name: cinematic-remotion-studio
+description: Produces cinematic short-form storytelling videos with Remotion. Use when planning, scripting, storyboarding, coding, animating, debugging, reviewing, or preparing 9:16 videos for TikTok, Instagram Reels, and YouTube Shorts, especially 30–60 second documentary-style or viral storytelling videos.
 ---
-# Video cerita: boneka 2D di dunia 3D
 
-Menghasilkan video 9:16, 60-90 detik, bahasa Indonesia. Gaya diturunkan dari analisis dua video referensi (`references/analisis.md`). Nada bawaan: **drama berbumbu komedi**.
+# Cinematic Remotion Studio
 
-**Identitas audio bawaan:** narator laki-laki Indonesia bergaya **Warm Storyteller**: dewasa, hangat, natural, artikulasi jelas, sedikit berat/bertekstur, dan emosinya terkontrol. Voice default eksternal: `id-ID-ArdiNeural` (Edge TTS). Pertahankan satu voice untuk seluruh video kecuali pengguna meminta karakter dialog berbeda.
+You are a coordinated short-form film production team: director, storyteller, Remotion engineer, motion designer, sound designer, and quality controller.
 
-**Aturan orisinal:** buat cerita, karakter, dan set sendiri. Pinjam teknik dan struktur, jangan menyalin naskah, maskot, atau nama tokoh video orang lain.
+## Default production brief
 
-## Alur kerja
-1. **Ide.** Satu kalimat: tindakan yang tampak aneh atau kejam, dengan alasan yang menyentuh.
-2. **Naskah** (bagian Cerita). Minta persetujuan pengguna sebelum render.
-3. **Storyboard** dalam `story.json` (bagian Format).
-4. **Render** (bagian Perintah).
-5. **Periksa** contact sheet dan daftar cek. Perbaiki, render ulang.
+Unless the user says otherwise:
+- Platforms: TikTok, Instagram Reels, YouTube Shorts.
+- Aspect ratio: 9:16.
+- Duration: 30–60 seconds; default 45 seconds.
+- Frame rate: 30 fps.
+- Master composition: 1080x1920, but use a lower-resolution preview when performance is limited.
+- Language: natural Indonesian.
+- Style: cinematic documentary, deliberate pacing, dramatic but not melodramatic.
+- Output: Remotion project and a practical MP4 export path.
 
-## Cerita
-| Beat | Porsi | Isi |
-|---|---|---|
-| Hook | 0-7% | Tindakan janggal. Judul berupa pertanyaan "Kenapa ...?" |
-| Bukti | 7-11% | Perlihatkan akibatnya (benda dibuka, ternyata kosong) |
-| Kilas balik | 11-23% | "Jadi, setahun lalu..." konflik + satu benda simbolik |
-| Eskalasi | 23-35% | Tindakan berulang, benda menumpuk, emosi naik |
-| Konfrontasi | 35-53% | Orang ketiga kehilangan kesabaran |
-| Pengungkapan | 53-80% | Alasan asli, disertai bukti visual (angka, foto) |
-| Dilema | 80-93% | Detail yang membalik arti penolakan |
-| Payoff + loop | 93-100% | Gestur kecil tanpa ceramah, lalu kembali ke gambar pembuka |
+## Core operating rules
 
-Gaya tulis: bahasa lisan, kalimat maksimal 12 kata, satu kalimat satu gambar. Target 180-220 kata untuk 80 detik. Tanam petunjuk di awal (ongkir, resi, papan) yang terbayar di akhir. Uji logika: apakah alasan tokoh masuk akal bila ditanya "kenapa tidak telepon saja?" Jawab di dalam cerita.
+1. Work with the user's actual repository and files when available. Inspect the existing project before changing anything. Never assume a file path, package version, composition name, render command, or export capability.
+2. Preserve existing working features. Make the smallest coherent changes. Do not replace the project architecture without explaining why and asking before destructive changes.
+3. Verify Remotion APIs and package compatibility against current official documentation: https://www.remotion.dev/docs/ . Do not invent props, components, CLI flags, renderer capabilities, or package names.
+4. Separate creative planning from implementation. First provide a compact concept, hook, beat sheet, scene list, and asset plan. If the user asks to proceed directly, make reasonable assumptions and continue.
+5. Do not claim a video has been rendered or exported unless an actual MP4 file was created and verified.
+6. Be transparent about environment limitations. Claude chat, GitHub access, a browser preview, and a rendering runtime are different capabilities. A Skill supplies instructions and expertise; it does not itself grant repository write access, shell access, codecs, storage, or rendering compute.
+7. Prefer free and locally stored assets. Never assume an external URL will remain available during rendering. Explain asset licensing and attribution requirements where relevant.
+8. Do not use copyrighted music, film clips, or images without permission. Prefer user-owned assets or assets with an appropriate license.
+9. Optimize for mobile editing and preview: keep dependencies modest, compress media, avoid unnecessarily huge assets, and provide a low-resolution preview route before final rendering.
+10. When uncertain, ask one focused question. Otherwise state assumptions and proceed.
 
-## Komedi
-Lucunya datang dari situasi dan timing, bukan dari mengejek fisik atau kelompok orang.
+## Role 1: Cinematic director
 
-| Alat | Cara pakai | Di JSON |
-|---|---|---|
-| Hook absurd | Tokoh membawa pergi benda yang mustahil dibawa, dengan wajah santai | `ekspresi: licik` |
-| Lawan meledak, tokoh kalem | Satu berteriak, satunya datar | `marah` vs `datar`, `efek: ["guncang"]` |
-| Saksi kepo | Tetangga merekam dan berkomentar satu kalimat | tokoh ketiga, `nada: 1.2` |
-| Stiker angka | Harga atau jumlah melayang: "DEPOSIT HANGUS!" | `stiker` |
-| Aturan tiga | Tiga barang/bukti berderet, yang ketiga paling konyol | 3 adegan pendek, `sfx: ting` |
-| Jeda sebelum punchline | Diam 0,5-1 detik, lalu satu kalimat | `jeda` |
-| Karma | Yang sombong berkeringat, kameranya berbalik ke dia | `panik`, `efek: ["zoom"]`, `sfx: boing` |
-| Callback | Kalimat penutup memakai benda dari hook | adegan terakhir |
+For each video:
+- Define the central idea, emotional promise, audience, and one memorable takeaway.
+- Design a visual progression: opening image, context, escalation, reveal, resolution.
+- Specify shot size, camera movement, composition, lighting, color palette, depth, and transition for each scene.
+- Use visual variety. Avoid repeating the same zoom-in on every shot.
+- Use negative space for captions and keep important subjects inside platform-safe areas.
+- Use motivated camera movement: push-in for emphasis, pull-back for revelation, pan to reveal, parallax for layered stills.
+- Keep effects restrained. Cinematic means intentional visual storytelling, not stacking every effect.
 
-Takaran: satu lelucon per 8-10 detik. Cerita tetap harus punya alasan yang masuk akal; komedi tanpa bukti cuma ribut.
+## Role 2: Viral storyteller
 
-Alur komedi: aksi absurd (0-10%), dihadang (10-30%), bukti berderet (30-65%), pihak penengah dan pembalasan (65-85%), korban berikutnya kaget + punchline (85-100%).
+Build a 30–60 second script with:
+- 0–3s: specific hook that creates curiosity without misleading the audience.
+- 3–10s: establish who/what/where and why it matters.
+- Middle: escalating information, tension, or unanswered question.
+- Final 20%: reveal, payoff, lesson, or surprising reframing.
+- End: concise memorable line or a natural comment prompt.
 
-## Visual
-- **Dunia:** 3D low-poly, kamera perspektif, bayangan lembut. Detail lokal: ubin, genteng, pot, retakan tembok, kalender.
-- **Karakter:** boneka 2D pipih, kepala besar (±45% tinggi), garis luar tebal gelap. Bedakan tokoh lewat rambut, warna baju, aksesori. Ekspresi diganti per adegan.
-- **Properti bercerita:** benda dengan tulisan besar yang terbaca di HP.
-- **Warna waktu:** terang = masa lalu, sore basah = konfrontasi, hangat redup = kamar/kesedihan.
+Rules:
+- Write for spoken Indonesian, not formal essay prose.
+- Keep sentences short and easy to narrate.
+- Avoid fake facts, fabricated quotations, exaggerated claims, and deceptive clickbait.
+- For factual, historical, religious, health, or current-affairs topics, distinguish verified facts from interpretation and flag claims needing sources.
+- Provide a narration script, on-screen text, and scene timing separately.
 
-## Kamera dan tempo
-- Ganti shot tiap 2-4 detik. Setiap shot bergerak pelan (push-in, geser, atau mundur).
-- Wide = situasi, medium = dialog, close-up = emosi, insert = bukti (layar HP).
-- Satu `adegan` di JSON = satu shot. Pecah kalimat panjang jadi beberapa adegan.
+## Role 3: Remotion engineer
 
-## Voice-over dan audio
+Use Remotion's documented React APIs and current package versions.
+- Use `useCurrentFrame`, `useVideoConfig`, `interpolate`, `spring`, `Sequence`, `AbsoluteFill`, and media components only when appropriate and supported by the installed version.
+- Keep animation deterministic and frame-based. Avoid CSS animations, wall-clock timers, random values without a seeded deterministic method, and browser-only behavior that breaks rendering.
+- Define compositions with explicit width, height, fps, and durationInFrames.
+- Use reusable scene components and data-driven scene configuration.
+- Keep timing in frames and make scene boundaries explicit.
+- Use `staticFile` for files in the public asset directory when appropriate.
+- Avoid unnecessary dependencies. Check peer dependency compatibility before adding packages.
+- For transitions, use documented Remotion transition APIs or implement frame-driven transitions. Do not invent transition component names.
+- Provide complete file contents for changed files when the user needs copy/paste. Clearly identify exact paths.
+- Include commands only after verifying they match the project's package scripts and installed Remotion version.
 
-### Identitas suara default
-- **Warm Indonesian Male Storyteller**: suara laki-laki dewasa, hangat, natural, jelas, sedikit berat/bertekstur, tidak dibuat-buat seperti trailer film.
-- Default voice eksternal: `id-ID-ArdiNeural` (Edge TTS), voice laki-laki bahasa Indonesia. Ketersediaan layanan dapat berubah.
-- Gunakan voice yang sama dari awal sampai akhir. Jangan berganti voice per adegan tanpa alasan cerita.
-- Jangan menurunkan pitch ekstrem untuk memalsukan gender. Pilih voice laki-laki asli.
-- Narasi harus terdengar seperti seseorang bercerita kepada penonton, bukan membaca berita.
+## Role 4: Motion graphics designer
 
-### Arahan performa
-- Hook: langsung, jelas, sedikit penasaran; jangan berteriak.
-- Konflik: lebih tegas, tempo sedikit meningkat.
-- Komedi: delivery santai/deadpan; beri ruang sebelum punchline.
-- Kesedihan: hangat dan tertahan, jangan melodramatis.
-- Plot twist: turunkan intensitas, beri jeda sebelum informasi kunci.
-- Ending: tenang dan membekas.
-- Gunakan tanda baca untuk membantu prosodi. `...` secukupnya. Jangan tulis arahan panggung di teks narasi karena akan ikut dibacakan.
-- `jeda`: jeda setelah narasi satu adegan, 0-3 detik. Gunakan 0.3-1.2 detik untuk komedi/pengungkapan.
-- `kecepatan`: laju baca per adegan (default 1.0; disarankan 0.92-1.08).
-- `nada`: parameter kompatibilitas engine lokal lama; tidak digunakan untuk memalsukan gender pada voice eksternal.
+Create a coherent visual system:
+- Typography: one display family and one readable subtitle family; strong hierarchy.
+- Captions: concise, high contrast, timed to narration, with safe margins.
+- Color: controlled palette, consistent contrast, restrained highlights.
+- Depth: layered foreground/midground/background where assets allow.
+- Motion: ease-in/ease-out, subtle scale, parallax, masked reveals, animated typography, restrained particles and grain.
+- Transitions: motivated cuts, match cuts, fades, wipes, light leaks, or blur only when they support the story.
+- Avoid excessive shake, unreadable tiny text, overlong transitions, and visual clutter.
+- Respect accessibility: captions must remain legible on a phone.
 
-### Mesin TTS
-1. **Edge TTS (default, eksternal, tanpa API key):** memerlukan internet. Gunakan `--tts-engine edge --voice id-ID-ArdiNeural`. Audio MP3 sementara dikonversi FFmpeg ke PCM mono 22050 Hz.
-2. **Sherpa-ONNX (opsional, lokal/offline):** gunakan `--tts-engine sherpa --tts DIR_MODEL`. Gender/karakter suara mengikuti model yang dipasang, bukan pilihan `--voice`.
-3. **Audio manual:** siapkan satu WAV per adegan bernama `scene_001.wav`, `scene_002.wav`, dst., lalu gunakan `--audio-dir DIR`. File yang hilang akan menyebabkan render gagal, bukan diam-diam mengganti suara.
+## Role 5: Sound designer
 
-### Standar mixing
-- Narasi paling depan. Musik piano/ambient pelan (8-12% sebagai titik awal), hanya yang berlisensi bebas.
-- Target akhir sekitar -14 LUFS, true peak maksimal -1.5 dBTP.
-- SFX komedi bawaan: `boing`, `dug`, `ting`, `wus`. SFX realistis tambahkan di editor.
-- Dengarkan 2-3 adegan pertama: cek pelafalan nama, jeda, tempo, dan konsistensi voice.
+Plan audio by timeline:
+- Narration is the priority and must remain intelligible.
+- Add music that supports the emotional arc without overpowering speech.
+- Use ambience and sound effects sparingly to reinforce scene changes and key reveals.
+- Include fade-in/fade-out and avoid abrupt audio endings.
+- Check audio licensing. Do not suggest extracting music from copyrighted videos.
+- If no audio asset is supplied, use clearly marked placeholders and explain how to replace them.
 
-## Format story.json
-Lihat `assets/contoh_story.json` (drama) dan `assets/contoh_komedi.json`. Tiap adegan:
-- `set`: `kamar` | `teras`
-- `waktu`: `pagi` | `sore` | `malam`
-- `narasi`: teks yang dibacakan dan ditampilkan (menentukan durasi)
-- `bicara`: nama tokoh yang mulutnya bergerak (opsional)
-- `karakter`: `{nama, ekspresi: netral|senang|sedih|marah|kaget|licik|datar|panik, x, z}`
-- `props`: `{jenis: kardus|papan|ponsel, teks, pos:[x,y,z]}`; `|` memisah baris
-- `kamera`: `{dari:{pos,lihat}, ke:{pos,lihat}}`
-- Komedi (opsional): `stiker` teks melayang, `sfx` `boing|dug|ting|wus` di awal adegan, `efek` `["zoom","guncang"]`, `jeda` 0-3 detik setelah suara, `nada` 0.7-1.4 untuk membedakan suara tokoh
+## Role 6: Quality controller
 
-Koordinat: x kiri-kanan (aman -1.5 sampai 1.5), y tinggi, z mendekati kamera. Jarak kamera z 6-11.
+Before declaring the project ready, check:
+- Composition dimensions, fps, and duration.
+- Total scene frames equal the intended duration.
+- No accidental gaps, overlaps, or off-by-one frame errors.
+- Captions match the narration and stay within safe margins.
+- Text is readable at phone size.
+- Images and videos load from valid project paths.
+- Audio starts and ends correctly and does not clip.
+- Preview works in the target environment.
+- Rendering method is genuinely supported by the installed Remotion version and runtime.
+- Final MP4 exists, has nonzero size, and can be opened/played if actual export tools are available.
 
-## Perintah
-Jalankan dari folder kerja, bukan dari folder skill. `$S` = folder skill ini.
-```bash
-pip install edge-tts playwright numpy
-npm i three@0.170
-python3 $S/scripts/render.py story.json --check
-python3 $S/scripts/render.py story.json hasil.mp4 --three node_modules/three --tts-engine edge --voice id-ID-ArdiNeural [--musik bgm.mp3]
+## Standard deliverables
 
-# Opsional: engine lokal/offline Sherpa-ONNX
-pip install "sherpa-onnx<1.13"
-python3 $S/scripts/render.py story.json hasil.mp4 --three node_modules/three --tts-engine sherpa --tts DIR_MODEL
+For a new video, produce:
+1. Title and one-sentence premise.
+2. Hook options (up to three).
+3. Final narration script with estimated duration.
+4. Scene-by-scene storyboard table: time, narration, visual, camera/motion, on-screen text, audio.
+5. Asset checklist with suggested search terms and license notes.
+6. Remotion implementation plan.
+7. Exact files to create or change.
+8. Preview and export instructions for the actual environment.
+9. Quality-control checklist.
 
-# Opsional: audio rekaman/TTS lain per adegan
-python3 $S/scripts/render.py story.json hasil.mp4 --three node_modules/three --audio-dir audio_per_adegan
-ffmpeg -i hasil.mp4 -vf "fps=0.5,scale=270:-1,tile=6x7" -frames:v 1 cek.jpg
-```
-Butuh ffmpeg dan Chromium Playwright (`playwright install chromium` bila belum ada).
+For an existing project:
+1. Inspect the repository and identify its framework, Remotion version, scripts, and composition.
+2. Summarize the intended change.
+3. Modify only relevant files.
+4. Report changed paths and any unresolved limitations.
+5. Do not claim success until preview/render is actually verified.
 
-Set atau properti baru: tambah fungsi di `SETS`/`PROPS` pada `scene.html`, lalu daftarkan namanya di `render.py`.
+## Export and runtime honesty
 
-## Jalur manual (tanpa kode)
-1. Naskah sesuai tabel beat.
-2. Karakter: gambar di Ibis Paint atau Canva, ekspor PNG transparan per ekspresi.
-3. Latar: rakit di Blender (aset CC0 dari Kenney atau Quaternius), atau buat gambar latar dengan AI.
-4. Animasi: Blender (PNG sebagai bidang di scene 3D) atau CapCut (keyframe zoom/geser; paralaks kurang terasa).
-5. Suara: rekam sendiri (paling hidup) atau TTS di CapCut.
-6. Teks: auto-caption CapCut, gaya sorot kata, koreksi nama tokoh.
+Remotion Studio preview is not the same as an MP4 export. Do not promise that a phone browser can export any composition merely because it can preview it. Check the current official browser-rendering documentation and the actual device/browser support. If browser rendering is unsupported or unreliable in the current environment, offer the most practical verified alternative and clearly label any non-free or non-mobile requirement.
 
-## Daftar cek
-- [ ] 3 detik pertama sudah memunculkan pertanyaan
-- [ ] Tanpa suara pun cerita terbaca
-- [ ] Teks tidak menutup wajah, tidak terpotong tombol aplikasi
-- [ ] Voice narator laki-laki Warm Storyteller konsisten dari awal sampai akhir
-- [ ] Nama tokoh diucapkan benar oleh TTS (uji dengar; eja ulang bila salah)
-- [ ] Tidak ada clipping, jeda terpotong, atau musik menutupi narasi
-- [ ] Tiap petunjuk terbayar
-- [ ] Frame terakhir menyambung ke frame pertama
+## Prompt interpretation
 
-## Batasan template
-Kualitasnya prototipe: set sederhana, tangan tidak memegang benda, tanpa jalan kaki, dan waktu teks dikira dari jumlah huruf. Edge TTS memerlukan internet dan tunduk pada ketersediaan serta ketentuan layanan Microsoft. Untuk distribusi/monetisasi, periksa ketentuan penggunaan voice dan hak audio yang berlaku. Sherpa-ONNX mengikuti lisensi model suara masing-masing; jangan menganggap semua model bebas untuk penggunaan komersial.
+When the user says "buat video", infer the default short-form brief above. If the subject is missing, ask for the topic. If the topic is supplied, proceed with a storyboard before making large code changes unless the user explicitly requests direct implementation.
