@@ -1,0 +1,76 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style><canvas id=out width=720 height=1280></canvas>
+<script type=module>
+import * as T from './three.module.js';
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(720,1280);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const cam=new T.PerspectiveCamera(45,720/1280,.1,200),out=document.getElementById('out').getContext('2d');
+const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.9});
+function box(p,w,h,d,c,x,y,z){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+function label(p,text,w,h,x,y,z,bg='#f3e9cf',fg='#b3261e'){const t=canvasTex(512,Math.round(512*h/w),g=>{const H=g.canvas.height;g.fillStyle=bg;g.fillRect(0,0,512,H);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';const L=text.split('|');g.font=`bold ${Math.min(H/L.length*.6,80)}px sans-serif`;L.forEach((s,i)=>g.fillText(s,256,H*(i+.5)/L.length,490))});const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));m.position.set(x,y,z);p.add(m)}
+
+const SETS={
+ kamar(s){box(s,14,.2,10,'#8a6a4a',0,-.1,0);box(s,14,9,.2,'#c9a878',0,4.5,-3);box(s,14,2.6,.05,'#6f8a6a',0,1.3,-2.87);
+  box(s,3.4,.14,.5,'#5a3520',0,5,-2.65);['#b33','#27a','#384','#c90','#639'].forEach((c,i)=>box(s,.24,.9-i%2*.12,.36,c,-1.1+i*.3,5.5-i%2*.06,-2.65));
+  box(s,1.1,1.4,.06,'#f4efe2',-2,4.3,-2.85);box(s,1.1,.3,.07,'#c0392b',-2,4.9,-2.84);
+  box(s,6,.16,1.2,'#b5561f',0,.95,1.2);[-2.8,2.8].forEach(x=>box(s,.2,.95,.2,'#6b3415',x,.47,1.2))},
+ teras(s){box(s,30,.2,30,'#9b9a94',0,-.15,0);for(let i=-5;i<5;i++)for(let j=0;j<4;j++)box(s,.96,.06,.96,(i+j)%2?'#d9d2c2':'#cfc7b4',i+.5,0,-2.5+j);
+  box(s,10,5,.3,'#d8cda8',0,2.5,-3);box(s,10,1.1,.05,'#6f8a6a',0,.55,-2.83);box(s,1.6,3.4,.15,'#7a3b1e',.4,1.7,-2.8);box(s,.12,.12,.1,'#e8b84a',.95,1.7,-2.68);
+  box(s,1.9,1.5,.1,'#5a2e18',-2.3,2.5,-2.82);for(let i=0;i<7;i++)box(s,.07,1.4,.06,'#e8b96a',-3+i*.23,2.5,-2.74);
+  for(let i=0;i<24;i++){const r=box(s,.45,.14,2.4,i%2?'#b4451f':'#c9532a',-5.3+i*.46,5.3,-2.2);r.rotation.x=.38}
+  [-4.6,4.6].forEach(x=>box(s,.18,5,.18,'#3f7a68',x,2.5,-1.2));
+  for(const [x,y,z] of [[-7,6,-9],[-3,7,-11],[3,6.5,-10],[7,6,-8]]){const m=new T.Mesh(new T.IcosahedronGeometry(2.6,1),mat('#2f6b34'));m.position.set(x,y,z);s.add(m)}
+  [-3.4,3.2].forEach(x=>{box(s,.5,.5,.5,'#a4502c',x,.25,-1.8);const m=new T.Mesh(new T.ConeGeometry(.45,1,7),mat('#3c8a3a'));m.position.set(x,1,-1.8);s.add(m)})}
+};
+const PROPS={
+ kardus(p,o){box(p,1,.8,.7,'#c8893f',0,.4,0);label(p,o.teks||'PAKET',.8,.4,0,.4,.36,'#c8893f','#2a1a08')},
+ papan(p,o){box(p,.14,1.6,.14,'#6b3f1f',0,.8,0);box(p,2,1,.1,'#7a1f16',0,2,0);label(p,o.teks||'PAPAN',1.9,.9,0,2,.06)},
+ ponsel(p,o){box(p,.9,1.7,.08,'#16161c',0,.85,0);label(p,o.teks||'PANGGILAN',.8,1.55,0,.85,.05,'#1b2540','#fff')}
+};
+
+// Karakter: boneka 2D digambar di canvas, ditempel pada bidang di dunia 3D
+function puppet(g,c,face,mouth,blink){const ink='#2b1d1a';g.clearRect(0,0,512,900);g.lineJoin=g.lineCap='round';
+ const shape=(fill,fn,w=14)=>{g.beginPath();fn();g.fillStyle=fill;g.fill();g.lineWidth=w;g.strokeStyle=ink;g.stroke()};
+ const line=(w,col,pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.lineWidth=w;g.strokeStyle=col;g.stroke()};
+ for(const x of[215,297]){line(70,ink,[[x,640],[x,850]]);line(46,'#33384a',[[x,640],[x,850]]);shape('#222',()=>g.ellipse(x+(x<256?-14:14),862,48,24,0,0,7))}
+ for(const s of[-1,1]){const p=[[256+s*90,470],[256+s*155,560],[256+s*140,645]];line(64,ink,p);line(40,c.baju,p);shape(c.kulit,()=>g.arc(256+s*140,660,30,0,7),10)}
+ shape(c.baju,()=>g.roundRect(150,420,212,250,70));
+ shape(c.kulit,()=>g.roundRect(76,60,360,370,150),18);
+ shape(c.rambut,()=>{g.moveTo(84,200);g.bezierCurveTo(70,0,442,0,428,200);g.bezierCurveTo(330,110,180,150,84,200)});
+ const E=256,angry=face=='marah',sad=face=='sedih',wow=face=='kaget'||face=='panik',sly=face=='licik',flat=face=='datar';
+ for(const s of[-1,1]){const x=E+s*72;
+  if(blink)line(14,ink,[[x-26,265],[x+26,265]]);else{shape(ink,()=>g.ellipse(x,262,wow?32:24,wow?40:32,0,0,7),2);shape('#fff',()=>g.arc(x+8,250,8,0,7),1);if(sly||flat){g.fillStyle=c.kulit;g.fillRect(x-34,214,68,46);line(12,ink,[[x-28,260],[x+28,sly?260-s*6:260]])}}
+  const inner=angry?212:sad?188:wow?178:202,outer=angry?185:sad?214:wow?178:202;line(15,ink,[[x-s*34,inner],[x+s*34,outer]])}
+ if(mouth)shape('#7a1f24',()=>g.ellipse(E,358,34,10+mouth*24,0,0,7),9);
+ else{g.beginPath();if(face=='senang')g.arc(E,335,45,.5,2.64);else if(sly)g.arc(E+22,330,48,.9,2.3);else if(sad||angry)g.arc(E,390,40,3.8,5.6);else if(wow)g.arc(E,360,18,0,7);else{g.moveTo(232,360);g.lineTo(280,360)}g.lineWidth=13;g.strokeStyle=ink;g.stroke()}
+ if(face=='panik')shape('#7fd0ff',()=>{g.moveTo(410,110);g.quadraticCurveTo(465,200,410,205);g.quadraticCurveTo(355,200,410,110)},8)}
+
+let scene,chars,story,cur=-1;
+function build(sh){scene=new T.Scene();scene.background=new T.Color(sh.waktu=='malam'?'#2a3358':sh.waktu=='sore'?'#d99a6c':'#bfe0f0');
+ scene.add(new T.HemisphereLight('#fff4e0','#4a4038',sh.waktu=='malam'?1.4:2.2));
+ const sun=new T.DirectionalLight(sh.waktu=='pagi'||!sh.waktu?'#fff2d8':'#ffb060',2);sun.position.set(4,9,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-8,right:8,top:9,bottom:-3});scene.add(sun);
+ SETS[sh.set](scene);
+ for(const o of sh.props||[]){const g=new T.Group();PROPS[o.jenis](g,o);g.position.set(...o.pos);scene.add(g)}
+ chars=(sh.karakter||[]).map(k=>{const c=document.createElement('canvas');c.width=512;c.height=900;const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
+  const m=new T.Mesh(new T.PlaneGeometry(2,3.5),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.4}));m.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:tex,alphaTest:.4});m.castShadow=true;scene.add(m);
+  return{k,m,tex,g:c.getContext('2d'),def:story.pemain[k.nama]}})}
+
+window.init=s=>{story=s};
+// f: {shot, t, p (0..1), mouth (0..1), words:[..], active}
+window.frame=f=>{const sh=story.adegan[f.shot];if(f.shot!==cur){cur=f.shot;build(sh)}
+ for(const {k,m,tex,g,def} of chars){const talk=sh.bicara===k.nama;puppet(g,def,k.ekspresi||'netral',talk&&f.mouth>.12?Math.min(1,f.mouth):0,(f.t%3.1)<.12);tex.needsUpdate=true;
+  const x=k.x||0,z=k.z||0,breathe=1+.008*Math.sin(f.t*3+x);m.scale.set(1,breathe,1);m.position.set(x,1.75*breathe,z)}
+ const e=f.p*f.p*(3-2*f.p),A=sh.kamera.dari,B=sh.kamera.ke||A,L=(a,b)=>a.map((v,i)=>v+(b[i]-v)*e);
+ cam.position.set(...L(A.pos,B.pos));cam.lookAt(...L(A.lihat,B.lihat));
+ const fx=sh.efek||[];cam.fov=fx.includes('zoom')?45-10*Math.min(1,f.t/.15):45;cam.updateProjectionMatrix();
+ if(fx.includes('guncang')&&f.t<.5){const d=(.5-f.t)*.35;cam.position.x+=Math.sin(f.t*90)*d;cam.position.y+=Math.cos(f.t*70)*d}
+ R.render(scene,cam);out.drawImage(R.domElement,0,0);
+ if(sh.stiker){const k=Math.min(1,f.t/.2),pop=k<1?k*1.15:1;out.save();out.translate(360,230);out.scale(pop,pop);out.font='bold 58px Lato,sans-serif';const w=Math.min(620,out.measureText(sh.stiker).width+56);
+  out.fillStyle='#d32f2f';out.strokeStyle='#fff';out.lineWidth=8;out.beginPath();out.roundRect(-w/2,-52,w,104,14);out.fill();out.stroke();out.fillStyle='#fff';out.textAlign='center';out.textBaseline='middle';out.fillText(sh.stiker,0,2,w-40);out.restore()}
+ // teks: kata aktif diberi kotak sorot
+ let size=50;out.font=`bold ${size}px Lato,sans-serif`;const gap=14,total=()=>f.words.reduce((a,w)=>a+out.measureText(w).width+gap,-gap);
+ while(total()>660){size-=2;out.font=`bold ${size}px Lato,sans-serif`}
+ let x=360-total()/2;const y=900;out.textBaseline='middle';out.lineJoin='round';
+ f.words.forEach((w,i)=>{const n=out.measureText(w).width;if(i===f.active){out.fillStyle='#ffc21a';out.beginPath();out.roundRect(x-6,y-size*.65,n+12,size*1.3,8);out.fill();out.fillStyle='#111';out.fillText(w,x,y)}else{out.lineWidth=8;out.strokeStyle='#000';out.strokeText(w,x,y);out.fillStyle='#fff';out.fillText(w,x,y)}x+=n+gap});
+ return document.getElementById('out').toDataURL('image/jpeg',.92)};
+window.ready=true;
+</script>
