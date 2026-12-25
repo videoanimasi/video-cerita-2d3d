@@ -1,0 +1,13 @@
+{
+  "name": "video-cerita-2d3d",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Pipeline storytelling video 2D/3D dengan narator Indonesia Warm Storyteller",
+  "scripts": {
+    "render:example": "python scripts/render.py assets/contoh_komedi.json output/komedi.mp4 --three node_modules/three --tts-engine edge --voice id-ID-ArdiNeural",
+    "check:example": "python scripts/render.py assets/contoh_komedi.json --check"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}
