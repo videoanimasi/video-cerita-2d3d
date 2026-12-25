@@ -1,0 +1,24 @@
+{
+ "judul": "Kenapa ibu ini pasang papan di pohon mangganya?",
+ "pemain": {
+  "sari": {"kulit": "#ffd9a0", "baju": "#8e4a7e", "rambut": "#4a3b3b"},
+  "dul": {"kulit": "#f2c48d", "baju": "#c07a1e", "rambut": "#1d1a22"}
+ },
+ "adegan": [
+  {"set": "teras", "narasi": "Bu Sari pasang papan larangan, padahal mangganya belum berbuah.", "sfx": "wus",
+   "karakter": [{"nama": "sari", "ekspresi": "datar", "x": -0.8}], "props": [{"jenis": "papan", "teks": "DILARANG|MINTA", "pos": [1.1, 0, 0]}],
+   "kamera": {"dari": {"pos": [0, 3, 10], "lihat": [0, 2.2, 0]}, "ke": {"pos": [0, 2.8, 8], "lihat": [0, 2.2, 0]}}},
+  {"set": "teras", "narasi": "Lho, saya kan belum minta!", "bicara": "dul", "nada": 0.85, "sfx": "boing", "efek": ["guncang"],
+   "karakter": [{"nama": "dul", "ekspresi": "kaget"}],
+   "kamera": {"dari": {"pos": [0, 2.8, 7], "lihat": [0, 2.4, 0]}}},
+  {"set": "teras", "narasi": "Tahun lalu, Pak Dul minta satu. Pulangnya bawa karung.", "stiker": "MINTA 1, BAWA 1 KARUNG", "sfx": "ting",
+   "karakter": [{"nama": "dul", "ekspresi": "licik"}],
+   "kamera": {"dari": {"pos": [0.5, 3, 8], "lihat": [0, 2.4, 0]}, "ke": {"pos": [-0.5, 3, 8], "lihat": [0, 2.4, 0]}}},
+  {"set": "teras", "narasi": "Itu kan bonus.", "bicara": "dul", "nada": 0.85, "jeda": 0.8, "efek": ["zoom"], "sfx": "dug",
+   "karakter": [{"nama": "dul", "ekspresi": "panik"}],
+   "kamera": {"dari": {"pos": [0, 2.8, 7], "lihat": [0, 2.5, 0]}}},
+  {"set": "teras", "narasi": "Makanya papannya dipasang sebelum mangganya sempat berpikir untuk berbuah.", "sfx": "ting",
+   "karakter": [{"nama": "sari", "ekspresi": "licik", "x": -1.35}, {"nama": "dul", "ekspresi": "datar", "x": 1.35}], "props": [{"jenis": "papan", "teks": "DILARANG|MINTA", "pos": [0, 0, 0]}],
+   "kamera": {"dari": {"pos": [0, 3, 9], "lihat": [0, 2.3, 0]}, "ke": {"pos": [0, 3.4, 11], "lihat": [0, 2.3, 0]}}}
+ ]
+}

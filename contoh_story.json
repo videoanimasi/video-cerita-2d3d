@@ -1,0 +1,21 @@
+{
+ "judul": "Kenapa ibu ini selalu masak dua porsi?",
+ "pemain": {
+  "bu": {"kulit": "#ffd9a0", "baju": "#8e4a7e", "rambut": "#4a3b3b"},
+  "tono": {"kulit": "#ffd9a0", "baju": "#2f7d6d", "rambut": "#1d1a22"}
+ },
+ "adegan": [
+  {"set": "kamar", "waktu": "malam", "narasi": "Ibu ini selalu masak dua porsi, padahal dia tinggal sendirian.",
+   "karakter": [{"nama": "bu", "ekspresi": "sedih", "z": -0.2}],
+   "kamera": {"dari": {"pos": [0, 3.4, 9], "lihat": [0, 2.4, 0]}, "ke": {"pos": [0, 3, 7], "lihat": [0, 2.5, 0]}}},
+  {"set": "teras", "waktu": "sore", "narasi": "Setahun lalu, anaknya pergi setelah bertengkar hebat.",
+   "karakter": [{"nama": "bu", "ekspresi": "marah", "x": -1.1}, {"nama": "tono", "ekspresi": "sedih", "x": 1.1}],
+   "kamera": {"dari": {"pos": [-2.5, 3, 10], "lihat": [0, 2, 0]}, "ke": {"pos": [1, 2.8, 9], "lihat": [0, 2, 0]}}},
+  {"set": "teras", "waktu": "malam", "bicara": "tono", "narasi": "Bu, aku pulang.",
+   "karakter": [{"nama": "tono", "ekspresi": "senang"}], "props": [{"jenis": "kardus", "teks": "UNTUK: IBU", "pos": [1.6, 0, 0.4]}],
+   "kamera": {"dari": {"pos": [0, 2.8, 7], "lihat": [0, 2.3, 0]}, "ke": {"pos": [0, 2.8, 6], "lihat": [0, 2.5, 0]}}},
+  {"set": "kamar", "waktu": "malam", "narasi": "Ternyata porsi kedua itu tidak pernah sia-sia.",
+   "karakter": [{"nama": "bu", "ekspresi": "senang", "x": -1.1}, {"nama": "tono", "ekspresi": "senang", "x": 1.1}],
+   "kamera": {"dari": {"pos": [0, 3, 8], "lihat": [0, 2.3, 0]}, "ke": {"pos": [0, 3.6, 10.5], "lihat": [0, 2.3, 0]}}}
+ ]
+}
