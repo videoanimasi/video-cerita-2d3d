@@ -1,0 +1,34 @@
+{
+  "judul": "OTW Paling Jujur Sedunia",
+  "pemain": {
+    "bimo": {
+      "kulit": "#e9b98f",
+      "baju": "#356b9a",
+      "rambut": "#252329"
+    },
+    "raka": {
+      "kulit": "#d9a477",
+      "baju": "#d18b35",
+      "rambut": "#30251f"
+    }
+  },
+  "adegan": [
+    {
+      "set": "kamar",
+      "narasi": "Ada satu kebohongan kecil yang hampir semua orang pernah lakukan. Namanya: OTW.",
+      "stiker": "OTW…",
+      "karakter": [
+        {
+          "nama": "bimo",
+          "ekspresi": "datar"
+        }
+      ],
+      "props": [
+        {
+          "jenis": "ponsel",
+          "pos": [
+            0.8,
+            1.2,
+            0
+          ]
+        }
