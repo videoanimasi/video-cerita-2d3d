@@ -1,0 +1,76 @@
+name: Render Video Cerita
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_file:
+        description: 'Path JSON cerita di repo, contoh assets/contoh_komedi.json'
+        required: true
+        default: 'assets/contoh_komedi.json'
+        type: string
+      voice:
+        description: 'Edge TTS voice'
+        required: true
+        default: 'id-ID-ArdiNeural'
+        type: string
+      output_name:
+        description: 'Nama file MP4 hasil render'
+        required: true
+        default: 'video-cerita.mp4'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Install Three.js
+        run: npm install
+
+      - name: Validate story JSON
+        run: python scripts/render.py "${{ inputs.story_file }}" --check
+
+      - name: Render MP4
+        run: |
+          mkdir -p output
+          python scripts/render.py "${{ inputs.story_file }}" "output/${{ inputs.output_name }}" \
+            --three node_modules/three \
+            --tts-engine edge \
+            --voice "${{ inputs.voice }}"
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-cerita-mp4
+          path: output/${{ inputs.output_name }}
+          if-no-files-found: error
+          retention-days: 7
