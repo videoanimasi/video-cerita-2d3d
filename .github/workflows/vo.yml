@@ -1,0 +1,58 @@
+name: Render dari VO
+# Otomatis jalan saat ada audio baru di vo/. Nama audio = nama cerita: vo/judul.mp3 -> cerita/judul.json
+on:
+  push:
+    paths: ['vo/**.mp3', 'vo/**.wav', 'vo/**.m4a', 'vo/**.ogg']
+  workflow_dispatch:
+    inputs:
+      nama:
+        description: 'Nama cerita (tanpa ekstensi)'
+        required: true
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pilih audio
+        env:
+          NAMA: ${{ inputs.nama }}
+          SEBELUM: ${{ github.event.before }}
+        run: |
+          if [ -n "$NAMA" ]; then
+            VO=$(ls vo/"$NAMA".{mp3,wav,m4a,ogg} 2>/dev/null | head -1 || true)
+          else
+            VO=$(git diff --name-only --diff-filter=AM "$SEBELUM" HEAD -- vo/ | grep -Ei '\.(mp3|wav|m4a|ogg)$' | head -1 || true)
+          fi
+          [ -f "$VO" ] || { echo "::error::Audio tidak ditemukan di vo/"; exit 1; }
+          N=$(basename "${VO%.*}")
+          [ -f "cerita/$N.json" ] || { echo "::error::cerita/$N.json tidak ada. Samakan nama audio dengan nama cerita."; exit 1; }
+          [ -f mesin.zip ] || { echo "::error::mesin.zip belum diupload ke root repo"; exit 1; }
+          echo "VO=$VO" >> "$GITHUB_ENV"
+          echo "N=$N" >> "$GITHUB_ENV"
+      - name: Pasang
+        run: |
+          unzip -q mesin.zip -d mesin
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r mesin/requirements.txt faster-whisper
+          python -m playwright install --with-deps chromium
+      - name: Cek cerita
+        run: python mesin/scripts/render.py "cerita/$N.json" --check
+      - name: Potong VO per adegan
+        run: python mesin/scripts/siapkan.py "cerita/$N.json" "$VO" rekaman
+      - name: Render
+        run: |
+          python mesin/scripts/render.py "cerita/$N.json" "output/$N.mp4" --audio-dir rekaman --pekerja 2
+          ffmpeg -v error -i "output/$N.mp4" -vf "fps=1/3,scale=240:-1,tile=6x7" -frames:v 1 "output/$N-cek.jpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.N }}
+          path: output/
+          retention-days: 14
