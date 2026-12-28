@@ -1,0 +1,482 @@
+{
+ "judul": "Kenapa tetangga ini minta garam tiap Magrib?",
+ "pemain": {
+  "rina": {
+   "baju": "#8e4a7e",
+   "gaya": "kerudung"
+  },
+  "darma": {
+   "baju": "#2f7d6d",
+   "gaya": "botak",
+   "aksesori": "kacamata",
+   "rambut": "#b9b9c0"
+  },
+  "rt": {
+   "baju": "#c26a2e",
+   "gaya": "pendek",
+   "aksesori": "peci"
+  },
+  "warga": {
+   "baju": "#3c6ea8",
+   "gaya": "sanggul"
+  },
+  "ayah": {
+   "baju": "#777777",
+   "gaya": "botak",
+   "rambut": "#dddddd"
+  }
+ },
+ "adegan": [
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Setiap Magrib, Bu Rina mengetuk pintu Pak Darma. Minta garam.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "senang",
+     "x": -0.8,
+     "pegang": "gelas",
+     "dari_x": -2.6
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "bingung",
+     "x": 0.8,
+     "reaksi": [
+      {
+       "kata": "garam",
+       "ekspresi": "datar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Sudah empat puluh hari. Tidak pernah absen.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "senang",
+     "x": -0.8,
+     "pegang": "gelas"
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0.8
+    }
+   ],
+   "stiker": "HARI KE-40"
+  },
+  {
+   "set": "kamar",
+   "waktu": "sore",
+   "narasi": "Pak Darma, pensiunan yang tinggal sendirian, mulai kesal.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0,
+     "reaksi": [
+      {
+       "kata": "kesal",
+       "ekspresi": "marah",
+       "gerak": "lipat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Warung cuma sepuluh langkah, Bu! Beli sendiri!",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "senang",
+     "x": -0.8
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "marah",
+     "x": 0.8,
+     "reaksi": [
+      {
+       "kata": "Beli",
+       "ekspresi": "marah",
+       "gerak": "tunjuk"
+      }
+     ]
+    }
+   ],
+   "bicara": "darma"
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Bu Rina cuma senyum. Besok saya ganti, Pak.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "senang",
+     "x": -0.8,
+     "pegang": "gelas"
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0.8,
+     "gerak": "pinggang"
+    }
+   ],
+   "bicara": "rina"
+  },
+  {
+   "set": "kamar",
+   "waktu": "malam",
+   "narasi": "Tidak pernah diganti.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0,
+     "gerak": "kepala"
+    }
+   ],
+   "jeda": 0.5,
+   "sfx": "boing"
+  },
+  {
+   "set": "warung",
+   "waktu": "siang",
+   "narasi": "Gosip pun menyebar. Katanya Bu Rina pelit. Katanya ada maunya.",
+   "karakter": [
+    {
+     "nama": "rt",
+     "ekspresi": "licik",
+     "x": -0.8,
+     "gerak": "jelaskan",
+     "reaksi": [
+      {
+       "kata": "maunya",
+       "ekspresi": "licik",
+       "gerak": "tunjuk"
+      }
+     ]
+    },
+    {
+     "nama": "warga",
+     "ekspresi": "kaget",
+     "x": 0.8
+    }
+   ]
+  },
+  {
+   "set": "teras",
+   "waktu": "siang",
+   "narasi": "Pak RT menawarkan bantuan. Pak Darma menolak.",
+   "karakter": [
+    {
+     "nama": "rt",
+     "ekspresi": "senang",
+     "x": -0.8,
+     "gerak": "jelaskan"
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0.8,
+     "reaksi": [
+      {
+       "kata": "menolak",
+       "ekspresi": "marah",
+       "gerak": "lipat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "set": "teras",
+   "waktu": "siang",
+   "narasi": "Saya tidak butuh dijaga siapa-siapa!",
+   "karakter": [
+    {
+     "nama": "rt",
+     "ekspresi": "kaget",
+     "x": -0.8
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "marah",
+     "x": 0.8,
+     "gerak": "tunjuk"
+    }
+   ],
+   "bicara": "darma",
+   "efek": "guncang"
+  },
+  {
+   "set": "kamar",
+   "waktu": "sore",
+   "narasi": "Sampai suatu sore, dia mengunci pintu dan pura-pura pergi.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "licik",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "set": "kamar",
+   "waktu": "sore",
+   "narasi": "Tok. Tok. Tok. Dia diam saja.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0,
+     "gerak": "lipat"
+    }
+   ],
+   "sfx": "dug",
+   "musik": "tegang",
+   "jeda": 0.4
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Tapi ketukan itu makin keras.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "panik",
+     "x": 0,
+     "gerak": "angkat"
+    }
+   ],
+   "sfx": "dug",
+   "musik": "tegang",
+   "efek": "guncang"
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Pak! Jawab, Pak! Saya DOBRAK, ya!",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "panik",
+     "x": 0,
+     "reaksi": [
+      {
+       "kata": "DOBRAK",
+       "ekspresi": "panik",
+       "gerak": "lompat"
+      }
+     ]
+    }
+   ],
+   "bicara": "rina",
+   "musik": "tegang",
+   "efek": "guncang"
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Pintu dibuka. Wajah Bu Rina pucat. Matanya basah.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "sedih",
+     "x": -0.8,
+     "gerak": "diam"
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "kaget",
+     "x": 0.8,
+     "gerak": "diam"
+    }
+   ],
+   "musik": "sedih",
+   "jeda": 0.5
+  },
+  {
+   "set": "teras",
+   "waktu": "sore",
+   "narasi": "Ayah saya dulu juga tidak menjawab, Pak.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "sedih",
+     "x": -0.8
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "kaget",
+     "x": 0.8,
+     "gerak": "diam"
+    }
+   ],
+   "bicara": "rina",
+   "musik": "sedih",
+   "jeda": 0.7
+  },
+  {
+   "set": "kamar",
+   "waktu": "malam",
+   "narasi": "Tahun lalu, ayahnya jatuh di kamar mandi. Sendirian.",
+   "karakter": [
+    {
+     "nama": "ayah",
+     "ekspresi": "sedih",
+     "x": 0,
+     "gerak": "kepala"
+    }
+   ],
+   "musik": "sedih"
+  },
+  {
+   "set": "kamar",
+   "waktu": "pagi",
+   "narasi": "Baru ditemukan dua hari kemudian.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "haru",
+     "x": 0,
+     "gerak": "tutup_muka"
+    }
+   ],
+   "musik": "sedih",
+   "jeda": 0.6
+  },
+  {
+   "set": "teras",
+   "waktu": "malam",
+   "narasi": "Garam itu cuma alasan.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "haru",
+     "x": -0.8,
+     "pegang": "gelas"
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "kaget",
+     "x": 0.8,
+     "gerak": "diam"
+    }
+   ],
+   "musik": "sedih"
+  },
+  {
+   "set": "teras",
+   "waktu": "malam",
+   "narasi": "Dia hanya ingin memastikan Pak Darma masih bisa membuka pintu.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "haru",
+     "x": -0.8
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "haru",
+     "x": 0.8
+    }
+   ],
+   "musik": "sedih",
+   "jeda": 0.8
+  },
+  {
+   "set": "kamar",
+   "waktu": "sore",
+   "narasi": "Besoknya, Magrib tiba. Tidak ada ketukan.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "bingung",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "set": "kamar",
+   "waktu": "malam",
+   "narasi": "Lima menit. Sepuluh menit. Pak Darma gelisah.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "panik",
+     "x": 0,
+     "gerak": "dagu"
+    }
+   ],
+   "musik": "tegang"
+  },
+  {
+   "set": "jalan",
+   "waktu": "malam",
+   "narasi": "Lalu dia mengambil garam, dan berjalan ke rumah sebelah.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0,
+     "pegang": "gelas",
+     "dari_x": 2.6,
+     "durasi_jalan": 3
+    }
+   ]
+  },
+  {
+   "set": "teras",
+   "waktu": "malam",
+   "narasi": "Tok. Tok. Tok.",
+   "karakter": [
+    {
+     "nama": "darma",
+     "ekspresi": "datar",
+     "x": 0,
+     "pegang": "gelas"
+    }
+   ],
+   "sfx": "dug",
+   "jeda": 0.6
+  },
+  {
+   "set": "teras",
+   "waktu": "malam",
+   "narasi": "Bu... hari ini giliran saya yang minta.",
+   "karakter": [
+    {
+     "nama": "rina",
+     "ekspresi": "haru",
+     "x": -0.8,
+     "reaksi": [
+      {
+       "kata": "minta",
+       "ekspresi": "senang"
+      }
+     ]
+    },
+    {
+     "nama": "darma",
+     "ekspresi": "haru",
+     "x": 0.8,
+     "pegang": "gelas"
+    }
+   ],
+   "bicara": "darma",
+   "jeda": 1.2
+  }
+ ]
+}
