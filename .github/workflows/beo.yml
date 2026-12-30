@@ -1,0 +1,33 @@
+name: Render Burung Beo
+on:
+  push:
+    paths: ['kode_burung_beo.zip']
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          unzip -q kode_burung_beo.zip -d beo
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r beo/requirements.txt
+          python -m playwright install --with-deps chromium
+      - working-directory: beo
+        run: |
+          python susun.py
+          python scripts/render.py story.json out/beo.mp4 --audio-dir rekaman --stills 1,7,12,27,33,42,48,55,62,70,77,85,93,101,110,121,127,136,147,158
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gambar-contoh
+          path: beo/out/stills
+      - working-directory: beo
+        run: python scripts/render.py story.json out/beo.mp4 --audio-dir rekaman --pekerja 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-burung-beo
+          path: beo/out/beo.mp4
